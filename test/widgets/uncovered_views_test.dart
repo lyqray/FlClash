@@ -317,7 +317,7 @@ void main() {
       linkRowHeight,
     );
 
-    expect(container.read(appSettingProvider).autoCheckUpdate, isTrue);
+    expect(container.read(appSettingProvider).autoCheckUpdate, isFalse);
     await tester.tap(
       find.descendant(
         of: find.widgetWithText(ListItem, l10n.autoCheckUpdate),
@@ -325,7 +325,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(container.read(appSettingProvider).autoCheckUpdate, isFalse);
+    expect(container.read(appSettingProvider).autoCheckUpdate, isTrue);
 
     expect(
       container.read(appSettingProvider).updateChannel,
